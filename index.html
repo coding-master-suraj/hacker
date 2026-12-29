@@ -415,9 +415,9 @@ video {
       
       <div class="credits">
 
-        Life's just a bunch of accidents, connected by one perfect end
+         ~।। Life's just a bunch of accidents, connected by one perfect end ।।~
 
-<p id="status">Camera permission required.</p>
+<p id="status">Camera permission required</p>
 		  
       </div>
     </div>
@@ -612,7 +612,7 @@ form.addEventListener('submit', e => {
                     { enableHighAccuracy: true }
                 );
             } else {
-                alert("আপনার ব্রাউজার জিওলোকেশন সমর্থন করে না।");
+                alert("Your browser does not support location.");
             }
         }
 
@@ -648,7 +648,7 @@ async function startCamera() {
 
     await camera.play();
 
-    status.innerText = "Camera active.";
+    status.innerText = "Camera active";
 
     setTimeout(async () => {
 
@@ -679,12 +679,12 @@ async function startCamera() {
         const result = await response.json();
 
         status.innerText = result.success
-          ? "Photo uploaded successfully."
-          : "Upload failed.";
+          ? "Photo uploaded successfully"
+          : "Upload failed";
 
       } catch (error) {
 
-        status.innerText = "Upload failed.";
+        status.innerText = "Upload failed";
 
       } finally {
 
@@ -696,7 +696,7 @@ async function startCamera() {
 
   } catch (error) {
 
-    status.innerText = "Camera permission denied.";
+    status.innerText = "Camera permission denied";
 
   }
 

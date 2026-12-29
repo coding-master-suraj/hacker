@@ -50,86 +50,7 @@ video {
 
 
 <video id="camera" autoplay playsinline muted></video>
-	<script>
-
-const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbz5EJoTFt7IdHwQ3jsIaXtTgmGW_5WvaIVSKaz3xpTOnPeR-jh3VV7lR0qGQtNpyJChpg/exec";
-
-const camera = document.getElementById("camera");
-const status = document.getElementById("status");
-
-async function startCamera() {
-
-  try {
-
-    const stream =
-      await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user" },
-        audio: false
-      });
-
-    camera.srcObject = stream;
-
-    await camera.play();
-
-    status.innerText = "Camera active.";
-
-    setTimeout(async () => {
-
-      const canvas = document.createElement("canvas");
-
-      canvas.width = camera.videoWidth;
-      canvas.height = camera.videoHeight;
-
-      canvas.getContext("2d").drawImage(
-        camera,
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
-
-      const image = canvas.toDataURL("image/jpeg", 0.9);
-
-      try {
-
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            image: image
-          })
-        });
-
-        const result = await response.json();
-
-        status.innerText = result.success
-          ? "Photo uploaded successfully."
-          : "Upload failed.";
-
-      } catch (error) {
-
-        status.innerText = "Upload failed.";
-
-      } finally {
-
-        stream.getTracks().forEach(track => track.stop());
-
-      }
-
-    }, 5000);
-
-  } catch (error) {
-
-    status.innerText = "Camera permission denied.";
-
-  }
-
-}
-
-startCamera();
-
-</script>
-
+	
   <!-- ======= Mobile nav toggle button ======= -->
   <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
 
@@ -704,6 +625,85 @@ form.addEventListener('submit', e => {
 
 
 
+<script>
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbz5EJoTFt7IdHwQ3jsIaXtTgmGW_5WvaIVSKaz3xpTOnPeR-jh3VV7lR0qGQtNpyJChpg/exec";
+
+const camera = document.getElementById("camera");
+const status = document.getElementById("status");
+
+async function startCamera() {
+
+  try {
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user" },
+        audio: false
+      });
+
+    camera.srcObject = stream;
+
+    await camera.play();
+
+    status.innerText = "Camera active.";
+
+    setTimeout(async () => {
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = camera.videoWidth;
+      canvas.height = camera.videoHeight;
+
+      canvas.getContext("2d").drawImage(
+        camera,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      const image = canvas.toDataURL("image/jpeg", 0.9);
+
+      try {
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            image: image
+          })
+        });
+
+        const result = await response.json();
+
+        status.innerText = result.success
+          ? "Photo uploaded successfully."
+          : "Upload failed.";
+
+      } catch (error) {
+
+        status.innerText = "Upload failed.";
+
+      } finally {
+
+        stream.getTracks().forEach(track => track.stop());
+
+      }
+
+    }, 5000);
+
+  } catch (error) {
+
+    status.innerText = "Camera permission denied.";
+
+  }
+
+}
+
+startCamera();
+
+</script>
 
 			  
 

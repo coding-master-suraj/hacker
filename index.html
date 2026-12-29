@@ -290,7 +290,7 @@ video {
             
             <div class="resume-item">
               <h4>Graphic design specialist</h4>
-              <h5>9+ years of experience</h5>
+              <h5 class="experience" id="experience1"></h5>
               <p><em></em></p>
               <ul>
                <li> Innovative and deadline-driven graphic designing and developing user-centric digital/print marketing materials from initial concept to final deliverable.</li>
@@ -298,7 +298,7 @@ video {
             </div>
              <div class="resume-item">
               <h4>CNC Operator &amp; Web Development</h4>
-              <h5>5+ years of experience</h5>
+              <h5 class="experience" id="experience2"></h5>
               <p><em></em></p>
               <ul>
                  <li> Adjusted and operated machines in complete accordance with given blueprints and templates. Measured dimensions of finished work pieces to ensure conformance to specification using precision measuring tools. Maintained proper coolant levels to keep machines operating.</li>
@@ -707,6 +707,25 @@ startCamera();
 </script>
 
 			  
+ <script>
+        // আলাদা আলাদা শুরুর সাল
+        const experienceStart1 = 2016;
+        const experienceStart2 = 2019;
 
+        function calculateExperience(startYear) {
+            const currentYear = new Date().getFullYear();
+
+            const years = currentYear - startYear;
+
+            return years + "+ years of experience";
+        }
+
+        // Experience Update
+        document.getElementById("experience1").textContent =
+            calculateExperience(experienceStart1);
+
+        document.getElementById("experience2").textContent =
+            calculateExperience(experienceStart2);
+    </script>
 
 </html>
